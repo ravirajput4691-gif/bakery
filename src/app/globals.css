@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+/* ============================================================
+   CUPINS BAKERY THEME
+   Warm, elegant palette: cream, beige, soft pink, chocolate
+   brown, warm white. Edit these tokens to restyle the whole site.
+   ============================================================ */
+
+:root {
+  /* Core surfaces */
+  --color-cream: #fdf8f1;
+  --color-warm-white: #fffdfa;
+  --color-beige: #f3e8d9;
+  --color-beige-dark: #e8d7bd;
+
+  /* Brand accents */
+  --color-choc-900: #3a2317;
+  --color-choc-800: #4a2c1c;
+  --color-choc-700: #5c3823;
+  --color-choc-600: #74472c;
+  --color-choc-500: #8a5a3b;
+
+  --color-pink-100: #fbe8ec;
+  --color-pink-300: #f3bfc9;
+  --color-pink-500: #e590a1;
+  --color-pink-700: #c9647a;
+
+  --color-gold-400: #d9a441;
+  --color-gold-500: #c48f2e;
+
+  --background: var(--color-cream);
+  --foreground: var(--color-choc-900);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-cream: var(--color-cream);
+  --color-warm-white: var(--color-warm-white);
+  --color-beige: var(--color-beige);
+  --color-beige-dark: var(--color-beige-dark);
+
+  --color-choc-900: var(--color-choc-900);
+  --color-choc-800: var(--color-choc-800);
+  --color-choc-700: var(--color-choc-700);
+  --color-choc-600: var(--color-choc-600);
+  --color-choc-500: var(--color-choc-500);
+
+  --color-pink-100: var(--color-pink-100);
+  --color-pink-300: var(--color-pink-300);
+  --color-pink-500: var(--color-pink-500);
+  --color-pink-700: var(--color-pink-700);
+
+  --color-gold-400: var(--color-gold-400);
+  --color-gold-500: var(--color-gold-500);
+
+  --font-display: "Playfair Display", ui-serif, Georgia, serif;
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+
+  --animate-fade-in: fade-in 0.6s ease-out both;
+  --animate-fade-in-up: fade-in-up 0.7s ease-out both;
+  --animate-scale-in: scale-in 0.3s ease-out both;
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes fade-in-up {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scale-in {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: scale(1); }
+  }
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display), ui-serif, Georgia, serif;
+}
+
+/* Visible focus states for accessibility (keyboard navigation) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--color-gold-500);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Line-clamp utility fallback (Tailwind v4 includes line-clamp, kept here for safety) */
+.text-balance {
+  text-wrap: balance;
+}
