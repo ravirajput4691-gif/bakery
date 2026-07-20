@@ -1,10 +1,13 @@
 export type ProductCategorySlug =
   | "cakes"
-  | "cupcakes"
-  | "pastries"
+  | "bento-cakes"
+  | "cheesecakes"
+  | "cheesecake-shots"
+  | "cheesecake-tubs"
+  | "mousse"
+  | "brownies"
   | "cookies"
-  | "bread"
-  | "custom-cakes";
+  | "tarts";
 
 export interface ProductCategory {
   slug: ProductCategorySlug;

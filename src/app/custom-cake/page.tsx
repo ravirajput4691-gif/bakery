@@ -7,7 +7,7 @@ import { Phone, Mail } from "lucide-react";
 export const metadata: Metadata = {
   title: "Custom Cake Order",
   description:
-    "Design your own custom cake with Cupins — choose your occasion, size, flavour, and design preference.",
+    `Design your own custom cake with ${siteConfig.name} — choose your occasion, size, flavour, and design preference.`,
   alternates: { canonical: "/custom-cake" },
 };
 

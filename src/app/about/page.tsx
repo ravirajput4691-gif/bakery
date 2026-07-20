@@ -16,20 +16,20 @@ export default function AboutPage() {
       <SectionHeading
         align="left"
         eyebrow="Our Story"
-        title="About Cupins"
+        title={`About ${siteConfig.name}`}
         className="mb-8"
       />
 
       <div className="prose-none space-y-5 text-choc-700 leading-relaxed text-base md:text-lg">
         <p>
           {siteConfig.name} is a bakery brand focused on creating enjoyable baked products
-          and customised cakes for celebrations. From everyday treats like bread and
-          cookies to centrepiece cakes for special occasions, our goal is to make baking
+          and customised cakes for celebrations. From everyday treats like cookies and
+          brownies to centrepiece cakes for special occasions, our goal is to make baking
           that fits naturally into people&apos;s lives and celebrations.
         </p>
         <p>
-          We work across a range of categories — cakes, cupcakes, pastries, cookies,
-          bread, and fully customised cakes — so that whether you&apos;re after something
+          We work across a range of categories — cakes, bento cakes, cheesecakes, mousse,
+          brownies, cookies, and tarts — so that whether you&apos;re after something
           simple for the everyday or something personalised for a milestone moment,
           there&apos;s something made with care.
         </p>

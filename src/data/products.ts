@@ -2,250 +2,1080 @@ import { Product } from "@/types";
 
 /**
  * ============================================================
- *  EDITABLE SAMPLE PRODUCT DATA — FOR DEMONSTRATION PURPOSES
+ *  JOYLICIOUS PRODUCT CATALOG
  * ============================================================
- * All names, descriptions, prices, and images below are sample
- * placeholder content. Replace with real Cupins products,
- * pricing, and photography before going live.
- *
- * Images are sourced from Unsplash (free-to-use placeholder
- * photography) and should be swapped for real product photos.
+ * Prices and flavours transcribed from the Joylicious menu.
+ * Images: local files under /public/images/products are real
+ * Joylicious product photos; images.unsplash.com URLs are used
+ * only for categories (brownies, cookies, tarts) where a clean
+ * product-specific photo from the menu was not available —
+ * swap these for real photos any time by editing `image` below.
  */
 export const products: Product[] = [
   {
-    id: "p-001",
-    slug: "chocolate-truffle-cake",
-    name: "Chocolate Truffle Cake",
+    id: "brownie-per-pc",
+    slug: "brownie-per-pc",
+    name: "Brownie (Per Pc)",
+    category: "brownies",
+    price: 80,
+    shortDescription: "A single fudgy chocolate brownie, baked fresh.",
+    description: "A single fudgy chocolate brownie, baked fresh.",
+    images: [
+      {
+        src: "https://images.unsplash.com/photo-1688577727939-3c065e99890b?w=1000&q=80&auto=format&fit=crop",
+        alt: "Brownie (Per Pc) from Joylicious",
+      },
+    ],
+  },
+  {
+    id: "brownie-crumble",
+    slug: "brownie-crumble",
+    name: "Brownie Crumble",
+    category: "brownies",
+    price: 280,
+    shortDescription: "Layered brownie crumble dessert, rich and chocolatey.",
+    description: "Layered brownie crumble dessert, rich and chocolatey.",
+    images: [
+      {
+        src: "https://images.unsplash.com/photo-1688577727939-3c065e99890b?w=1000&q=80&auto=format&fit=crop",
+        alt: "Brownie Crumble from Joylicious",
+      },
+    ],
+  },
+  {
+    id: "brownie-parfait",
+    slug: "brownie-parfait",
+    name: "Brownie Parfait",
+    category: "brownies",
+    price: 180,
+    shortDescription: "A layered brownie parfait, served chilled.",
+    description: "A layered brownie parfait, served chilled.",
+    images: [
+      {
+        src: "https://images.unsplash.com/photo-1688577727939-3c065e99890b?w=1000&q=80&auto=format&fit=crop",
+        alt: "Brownie Parfait from Joylicious",
+      },
+    ],
+  },
+  {
+    id: "dry-loaf-cake",
+    slug: "dry-loaf-cake",
+    name: "Dry Loaf Cake",
+    category: "brownies",
+    price: 100,
+    shortDescription: "A simple dry loaf cake, light and everyday.",
+    description: "A simple dry loaf cake, light and everyday.",
+    images: [
+      {
+        src: "https://images.unsplash.com/photo-1688577727939-3c065e99890b?w=1000&q=80&auto=format&fit=crop",
+        alt: "Dry Loaf Cake from Joylicious",
+      },
+    ],
+  },
+  {
+    id: "mousse-chocoluxe",
+    slug: "mousse-chocoluxe",
+    name: "Chocoluxe Mousse",
+    category: "mousse",
+    price: 70,
+    shortDescription: "A smooth chocoluxe mousse cup, chilled and freshly made.",
+    description: "A smooth chocoluxe mousse cup, layered and freshly made. Available in Small and Medium.",
+    images: [
+      {
+        src: "/images/products/chocolate-rose-mousse-cups.jpg",
+        alt: "Chocoluxe mousse cup from Joylicious",
+      },
+    ],
+    variants: [
+      { id: "v-small", label: "Small", priceModifier: 0 },
+      { id: "v-medium", label: "Medium", priceModifier: 50 },
+    ],
+    isFeatured: true,
+  },
+  {
+    id: "mousse-strawberry-chocolate",
+    slug: "mousse-strawberry-chocolate",
+    name: "Strawberry Chocolate Mousse",
+    category: "mousse",
+    price: 80,
+    shortDescription: "A smooth strawberry chocolate mousse cup, chilled and freshly made.",
+    description: "A smooth strawberry chocolate mousse cup, layered and freshly made. Available in Small and Medium.",
+    images: [
+      {
+        src: "/images/products/pistachio-mousse-loaf.jpg",
+        alt: "Strawberry Chocolate mousse cup from Joylicious",
+      },
+    ],
+    variants: [
+      { id: "v-small", label: "Small", priceModifier: 0 },
+      { id: "v-medium", label: "Medium", priceModifier: 50 },
+    ],
+  },
+  {
+    id: "cc-shot-biscoff",
+    slug: "cc-shot-biscoff",
+    name: "Biscoff Cheesecake Shot",
+    category: "cheesecake-shots",
+    price: 80,
+    shortDescription: "A creamy biscoff cheesecake shot, individually portioned.",
+    description: "A creamy biscoff cheesecake shot, individually portioned in a clear cup. Available in Small, Medium, and Large.",
+    images: [
+      {
+        src: "/images/products/strawberry-cheesecake-shot.jpg",
+        alt: "Biscoff cheesecake shot from Joylicious",
+      },
+    ],
+    variants: [
+      { id: "v-small", label: "Small", priceModifier: 0 },
+      { id: "v-medium", label: "Medium", priceModifier: 40 },
+      { id: "v-large", label: "Large", priceModifier: 80 },
+    ],
+  },
+  {
+    id: "cc-shot-tiramisu",
+    slug: "cc-shot-tiramisu",
+    name: "Tiramisu Cheesecake Shot",
+    category: "cheesecake-shots",
+    price: 80,
+    shortDescription: "A creamy tiramisu cheesecake shot, individually portioned.",
+    description: "A creamy tiramisu cheesecake shot, individually portioned in a clear cup. Available in Small, Medium, and Large.",
+    images: [
+      {
+        src: "/images/products/strawberry-cheesecake-shot.jpg",
+        alt: "Tiramisu cheesecake shot from Joylicious",
+      },
+    ],
+    variants: [
+      { id: "v-small", label: "Small", priceModifier: 0 },
+      { id: "v-medium", label: "Medium", priceModifier: 40 },
+      { id: "v-large", label: "Large", priceModifier: 80 },
+    ],
+  },
+  {
+    id: "cc-shot-strawberry",
+    slug: "cc-shot-strawberry",
+    name: "Strawberry Cheesecake Shot",
+    category: "cheesecake-shots",
+    price: 80,
+    shortDescription: "A creamy strawberry cheesecake shot, individually portioned.",
+    description: "A creamy strawberry cheesecake shot, individually portioned in a clear cup. Available in Small, Medium, and Large.",
+    images: [
+      {
+        src: "/images/products/strawberry-cheesecake-shot.jpg",
+        alt: "Strawberry cheesecake shot from Joylicious",
+      },
+    ],
+    variants: [
+      { id: "v-small", label: "Small", priceModifier: 0 },
+      { id: "v-medium", label: "Medium", priceModifier: 40 },
+      { id: "v-large", label: "Large", priceModifier: 60 },
+    ],
+    isFeatured: true,
+  },
+  {
+    id: "cc-shot-pistachio",
+    slug: "cc-shot-pistachio",
+    name: "Pistachio Cheesecake Shot",
+    category: "cheesecake-shots",
+    price: 85,
+    shortDescription: "A creamy pistachio cheesecake shot, individually portioned.",
+    description: "A creamy pistachio cheesecake shot, individually portioned in a clear cup. Available in Small, Medium, and Large.",
+    images: [
+      {
+        src: "/images/products/strawberry-cheesecake-shot.jpg",
+        alt: "Pistachio cheesecake shot from Joylicious",
+      },
+    ],
+    variants: [
+      { id: "v-small", label: "Small", priceModifier: 0 },
+      { id: "v-medium", label: "Medium", priceModifier: 45 },
+      { id: "v-large", label: "Large", priceModifier: 85 },
+    ],
+  },
+  {
+    id: "cc-shot-pineapple",
+    slug: "cc-shot-pineapple",
+    name: "Pineapple Cheesecake Shot",
+    category: "cheesecake-shots",
+    price: 70,
+    shortDescription: "A creamy pineapple cheesecake shot, individually portioned.",
+    description: "A creamy pineapple cheesecake shot, individually portioned in a clear cup. Available in Small, Medium, and Large.",
+    images: [
+      {
+        src: "/images/products/strawberry-cheesecake-shot.jpg",
+        alt: "Pineapple cheesecake shot from Joylicious",
+      },
+    ],
+    variants: [
+      { id: "v-small", label: "Small", priceModifier: 0 },
+      { id: "v-medium", label: "Medium", priceModifier: 30 },
+      { id: "v-large", label: "Large", priceModifier: 50 },
+    ],
+  },
+  {
+    id: "cc-shot-mango",
+    slug: "cc-shot-mango",
+    name: "Mango Cheesecake Shot",
+    category: "cheesecake-shots",
+    price: 80,
+    shortDescription: "A creamy mango cheesecake shot, individually portioned.",
+    description: "A creamy mango cheesecake shot, individually portioned in a clear cup. Available in Small, Medium, and Large.",
+    images: [
+      {
+        src: "/images/products/strawberry-cheesecake-shot.jpg",
+        alt: "Mango cheesecake shot from Joylicious",
+      },
+    ],
+    variants: [
+      { id: "v-small", label: "Small", priceModifier: 0 },
+      { id: "v-medium", label: "Medium", priceModifier: 20 },
+      { id: "v-large", label: "Large", priceModifier: 40 },
+    ],
+  },
+  {
+    id: "cc-shot-blueberry",
+    slug: "cc-shot-blueberry",
+    name: "Blueberry Cheesecake Shot",
+    category: "cheesecake-shots",
+    price: 85,
+    shortDescription: "A creamy blueberry cheesecake shot, individually portioned.",
+    description: "A creamy blueberry cheesecake shot, individually portioned in a clear cup. Available in Small, Medium, and Large.",
+    images: [
+      {
+        src: "/images/products/strawberry-cheesecake-shot.jpg",
+        alt: "Blueberry cheesecake shot from Joylicious",
+      },
+    ],
+    variants: [
+      { id: "v-small", label: "Small", priceModifier: 0 },
+      { id: "v-medium", label: "Medium", priceModifier: 35 },
+      { id: "v-large", label: "Large", priceModifier: 55 },
+    ],
+  },
+  {
+    id: "cc-tub-biscoff",
+    slug: "cc-tub-biscoff",
+    name: "Biscoff Cheesecake Tub",
+    category: "cheesecake-tubs",
+    price: 280,
+    shortDescription: "A shareable biscoff cheesecake tub, rich and creamy.",
+    description: "A shareable biscoff cheesecake tub, rich and creamy throughout. Available in Medium and Large.",
+    images: [
+      {
+        src: "/images/products/pistachio-cheesecake-tub.jpg",
+        alt: "Biscoff cheesecake tub from Joylicious",
+      },
+    ],
+    variants: [
+      { id: "v-medium", label: "Medium", priceModifier: 0 },
+      { id: "v-large", label: "Large", priceModifier: 100 },
+    ],
+  },
+  {
+    id: "cc-tub-tiramisu",
+    slug: "cc-tub-tiramisu",
+    name: "Tiramisu Cheesecake Tub",
+    category: "cheesecake-tubs",
+    price: 280,
+    shortDescription: "A shareable tiramisu cheesecake tub, rich and creamy.",
+    description: "A shareable tiramisu cheesecake tub, rich and creamy throughout. Available in Medium and Large.",
+    images: [
+      {
+        src: "/images/products/pistachio-cheesecake-tub.jpg",
+        alt: "Tiramisu cheesecake tub from Joylicious",
+      },
+    ],
+    variants: [
+      { id: "v-medium", label: "Medium", priceModifier: 0 },
+      { id: "v-large", label: "Large", priceModifier: 100 },
+    ],
+  },
+  {
+    id: "cc-tub-strawberry",
+    slug: "cc-tub-strawberry",
+    name: "Strawberry Cheesecake Tub",
+    category: "cheesecake-tubs",
+    price: 270,
+    shortDescription: "A shareable strawberry cheesecake tub, rich and creamy.",
+    description: "A shareable strawberry cheesecake tub, rich and creamy throughout. Available in Medium and Large.",
+    images: [
+      {
+        src: "/images/products/pistachio-cheesecake-tub.jpg",
+        alt: "Strawberry cheesecake tub from Joylicious",
+      },
+    ],
+    variants: [
+      { id: "v-medium", label: "Medium", priceModifier: 0 },
+      { id: "v-large", label: "Large", priceModifier: 100 },
+    ],
+  },
+  {
+    id: "cc-tub-pistachio",
+    slug: "cc-tub-pistachio",
+    name: "Pistachio Cheesecake Tub",
+    category: "cheesecake-tubs",
+    price: 300,
+    shortDescription: "A shareable pistachio cheesecake tub, rich and creamy.",
+    description: "A shareable pistachio cheesecake tub, rich and creamy throughout. Available in Medium and Large.",
+    images: [
+      {
+        src: "/images/products/pistachio-cheesecake-tub.jpg",
+        alt: "Pistachio cheesecake tub from Joylicious",
+      },
+    ],
+    variants: [
+      { id: "v-medium", label: "Medium", priceModifier: 0 },
+      { id: "v-large", label: "Large", priceModifier: 100 },
+    ],
+    isFeatured: true,
+  },
+  {
+    id: "cc-tub-pineapple",
+    slug: "cc-tub-pineapple",
+    name: "Pineapple Cheesecake Tub",
+    category: "cheesecake-tubs",
+    price: 240,
+    shortDescription: "A shareable pineapple cheesecake tub, rich and creamy.",
+    description: "A shareable pineapple cheesecake tub, rich and creamy throughout. Available in Medium and Large.",
+    images: [
+      {
+        src: "/images/products/pistachio-cheesecake-tub.jpg",
+        alt: "Pineapple cheesecake tub from Joylicious",
+      },
+    ],
+    variants: [
+      { id: "v-medium", label: "Medium", priceModifier: 0 },
+      { id: "v-large", label: "Large", priceModifier: 100 },
+    ],
+  },
+  {
+    id: "cc-tub-mango",
+    slug: "cc-tub-mango",
+    name: "Mango Cheesecake Tub",
+    category: "cheesecake-tubs",
+    price: 260,
+    shortDescription: "A shareable mango cheesecake tub, rich and creamy.",
+    description: "A shareable mango cheesecake tub, rich and creamy throughout. Available in Medium and Large.",
+    images: [
+      {
+        src: "/images/products/pistachio-cheesecake-tub.jpg",
+        alt: "Mango cheesecake tub from Joylicious",
+      },
+    ],
+    variants: [
+      { id: "v-medium", label: "Medium", priceModifier: 0 },
+      { id: "v-large", label: "Large", priceModifier: 100 },
+    ],
+  },
+  {
+    id: "cc-tub-blueberry",
+    slug: "cc-tub-blueberry",
+    name: "Blueberry Cheesecake Tub",
+    category: "cheesecake-tubs",
+    price: 280,
+    shortDescription: "A shareable blueberry cheesecake tub, rich and creamy.",
+    description: "A shareable blueberry cheesecake tub, rich and creamy throughout. Available in Medium and Large.",
+    images: [
+      {
+        src: "/images/products/pistachio-cheesecake-tub.jpg",
+        alt: "Blueberry cheesecake tub from Joylicious",
+      },
+    ],
+    variants: [
+      { id: "v-medium", label: "Medium", priceModifier: 0 },
+      { id: "v-large", label: "Large", priceModifier: 100 },
+    ],
+  },
+  {
+    id: "bento-chocolate-truffle",
+    slug: "bento-chocolate-truffle",
+    name: "Chocolate Truffle Bento Cake",
+    category: "bento-cakes",
+    price: 350,
+    shortDescription: "A personal-size chocolate truffle bento cake.",
+    description: "A personal-size chocolate truffle bento cake, iced and ready for a small celebration.",
+    images: [
+      {
+        src: "/images/products/gold-leaf-chocolate-cake.jpg",
+        alt: "Chocolate Truffle bento cake from Joylicious",
+      },
+    ],
+    isFeatured: true,
+  },
+  {
+    id: "bento-pineapple",
+    slug: "bento-pineapple",
+    name: "Pineapple Bento Cake",
+    category: "bento-cakes",
+    price: 280,
+    shortDescription: "A personal-size pineapple bento cake.",
+    description: "A personal-size pineapple bento cake, iced and ready for a small celebration.",
+    images: [
+      {
+        src: "/images/products/mango-loaf-cake.jpg",
+        alt: "Pineapple bento cake from Joylicious",
+      },
+    ],
+  },
+  {
+    id: "bento-strawberry",
+    slug: "bento-strawberry",
+    name: "Strawberry Bento Cake",
+    category: "bento-cakes",
+    price: 320,
+    shortDescription: "A personal-size strawberry bento cake.",
+    description: "A personal-size strawberry bento cake, iced and ready for a small celebration.",
+    images: [
+      {
+        src: "/images/products/pink-shell-bento-cake.jpg",
+        alt: "Strawberry bento cake from Joylicious",
+      },
+    ],
+  },
+  {
+    id: "bento-chocomocha",
+    slug: "bento-chocomocha",
+    name: "Chocomocha Bento Cake",
+    category: "bento-cakes",
+    price: 350,
+    shortDescription: "A personal-size chocomocha bento cake.",
+    description: "A personal-size chocomocha bento cake, iced and ready for a small celebration.",
+    images: [
+      {
+        src: "/images/products/gold-leaf-chocolate-cake.jpg",
+        alt: "Chocomocha bento cake from Joylicious",
+      },
+    ],
+  },
+  {
+    id: "bento-coconut",
+    slug: "bento-coconut",
+    name: "Coconut Bento Cake",
+    category: "bento-cakes",
+    price: 280,
+    shortDescription: "A personal-size coconut bento cake.",
+    description: "A personal-size coconut bento cake, iced and ready for a small celebration.",
+    images: [
+      {
+        src: "/images/products/pink-shell-bento-cake.jpg",
+        alt: "Coconut bento cake from Joylicious",
+      },
+    ],
+  },
+  {
+    id: "bento-blueberry",
+    slug: "bento-blueberry",
+    name: "Blueberry Bento Cake",
+    category: "bento-cakes",
+    price: 300,
+    shortDescription: "A personal-size blueberry bento cake.",
+    description: "A personal-size blueberry bento cake, iced and ready for a small celebration.",
+    images: [
+      {
+        src: "/images/products/purple-ombre-butterfly-cake.jpg",
+        alt: "Blueberry bento cake from Joylicious",
+      },
+    ],
+  },
+  {
+    id: "bento-black-current",
+    slug: "bento-black-current",
+    name: "Black Current Bento Cake",
+    category: "bento-cakes",
+    price: 280,
+    shortDescription: "A personal-size black current bento cake.",
+    description: "A personal-size black current bento cake, iced and ready for a small celebration.",
+    images: [
+      {
+        src: "/images/products/purple-ombre-butterfly-cake.jpg",
+        alt: "Black Current bento cake from Joylicious",
+      },
+    ],
+  },
+  {
+    id: "bento-butterscotch",
+    slug: "bento-butterscotch",
+    name: "Butterscotch Bento Cake",
+    category: "bento-cakes",
+    price: 280,
+    shortDescription: "A personal-size butterscotch bento cake.",
+    description: "A personal-size butterscotch bento cake, iced and ready for a small celebration.",
+    images: [
+      {
+        src: "/images/products/biscoff-caramel-loaf.jpg",
+        alt: "Butterscotch bento cake from Joylicious",
+      },
+    ],
+  },
+  {
+    id: "bento-biscoff",
+    slug: "bento-biscoff",
+    name: "Biscoff Bento Cake",
+    category: "bento-cakes",
+    price: 380,
+    shortDescription: "A personal-size biscoff bento cake.",
+    description: "A personal-size biscoff bento cake, iced and ready for a small celebration.",
+    images: [
+      {
+        src: "/images/products/biscoff-caramel-loaf.jpg",
+        alt: "Biscoff bento cake from Joylicious",
+      },
+    ],
+    isFeatured: true,
+  },
+  {
+    id: "cake-chocolate",
+    slug: "cake-chocolate",
+    name: "Chocolate Cake",
     category: "cakes",
-    price: 599,
-    shortDescription: "Rich chocolate sponge layered with truffle ganache.",
-    description:
-      "A classic chocolate truffle cake made with soft chocolate sponge layers and a smooth truffle ganache finish. A popular choice for birthdays and celebrations. (Sample product — edit description and price.)",
+    price: 650,
+    shortDescription: "A classic chocolate layered cake.",
+    description: "A classic chocolate layered cake. Available in 500g and 1000g.",
     images: [
       {
-        src: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=1000&q=80&auto=format&fit=crop",
-        alt: "Chocolate truffle cake with ganache finish",
-      },
-      {
-        src: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=1000&q=80&auto=format&fit=crop",
-        alt: "Slice of chocolate truffle cake on a plate",
+        src: "/images/products/gold-leaf-chocolate-cake.jpg",
+        alt: "Chocolate cake from Joylicious",
       },
     ],
     variants: [
-      { id: "v-half", label: "0.5 kg", priceModifier: 0 },
-      { id: "v-one", label: "1 kg", priceModifier: 450 },
-      { id: "v-two", label: "2 kg", priceModifier: 1100 },
+      { id: "v-500g", label: "500g", priceModifier: 0 },
+      { id: "v-1000g", label: "1000g", priceModifier: 650 },
     ],
     isFeatured: true,
-    tags: ["chocolate", "birthday", "bestseller-sample"],
   },
   {
-    id: "p-002",
-    slug: "red-velvet-cake",
-    name: "Red Velvet Cake",
+    id: "cake-pineapple",
+    slug: "cake-pineapple",
+    name: "Pineapple Cake",
     category: "cakes",
-    price: 649,
-    shortDescription: "Soft red velvet sponge with cream cheese frosting.",
-    description:
-      "A delicate red velvet sponge finished with smooth cream cheese frosting. Suitable for anniversaries, birthdays, and everyday celebrations. (Sample product — edit description and price.)",
+    price: 550,
+    shortDescription: "A classic pineapple layered cake.",
+    description: "A classic pineapple layered cake. Available in 500g and 1000g.",
     images: [
       {
-        src: "https://images.unsplash.com/photo-1586985289906-406988974504?w=1000&q=80&auto=format&fit=crop",
-        alt: "Red velvet cake with cream cheese frosting",
+        src: "/images/products/mango-loaf-cake.jpg",
+        alt: "Pineapple cake from Joylicious",
       },
     ],
     variants: [
-      { id: "v-half", label: "0.5 kg", priceModifier: 0 },
-      { id: "v-one", label: "1 kg", priceModifier: 480 },
+      { id: "v-500g", label: "500g", priceModifier: 0 },
+      { id: "v-1000g", label: "1000g", priceModifier: 550 },
     ],
-    isFeatured: true,
-    tags: ["red velvet", "anniversary"],
   },
   {
-    id: "p-003",
-    slug: "vanilla-cupcake-box",
-    name: "Vanilla Cupcake Box (Set of 6)",
-    category: "cupcakes",
-    price: 349,
-    shortDescription: "Six vanilla cupcakes topped with buttercream swirls.",
-    description:
-      "A box of six freshly baked vanilla cupcakes, each finished with a buttercream swirl. Great for small gatherings or gifting. (Sample product — edit description and price.)",
+    id: "cake-strawberry",
+    slug: "cake-strawberry",
+    name: "Strawberry Cake",
+    category: "cakes",
+    price: 600,
+    shortDescription: "A classic strawberry layered cake.",
+    description: "A classic strawberry layered cake. Available in 500g and 1000g.",
     images: [
       {
-        src: "https://images.unsplash.com/photo-1614707267537-b85aaf00c4b7?w=1000&q=80&auto=format&fit=crop",
-        alt: "Box of six vanilla cupcakes with buttercream swirls",
+        src: "/images/products/pink-shell-bento-cake.jpg",
+        alt: "Strawberry cake from Joylicious",
       },
     ],
-    isFeatured: true,
-    tags: ["cupcake", "gifting"],
+    variants: [
+      { id: "v-500g", label: "500g", priceModifier: 0 },
+      { id: "v-1000g", label: "1000g", priceModifier: 600 },
+    ],
   },
   {
-    id: "p-004",
-    slug: "chocolate-chip-cupcake-box",
-    name: "Chocolate Chip Cupcake Box (Set of 6)",
-    category: "cupcakes",
-    price: 379,
-    shortDescription: "Six chocolate cupcakes with chocolate-chip topping.",
-    description:
-      "Soft chocolate cupcakes studded with chocolate chips and topped with a light frosting swirl. (Sample product — edit description and price.)",
+    id: "cake-choco-mocha",
+    slug: "cake-choco-mocha",
+    name: "Choco-Mocha Cake",
+    category: "cakes",
+    price: 650,
+    shortDescription: "A classic choco-mocha layered cake.",
+    description: "A classic choco-mocha layered cake. Available in 500g and 1000g.",
     images: [
       {
-        src: "https://images.unsplash.com/photo-1587668178277-295251f900ce?w=1000&q=80&auto=format&fit=crop",
-        alt: "Chocolate chip cupcakes on a serving tray",
+        src: "/images/products/gold-leaf-chocolate-cake.jpg",
+        alt: "Choco-Mocha cake from Joylicious",
       },
     ],
-    tags: ["cupcake", "chocolate"],
+    variants: [
+      { id: "v-500g", label: "500g", priceModifier: 0 },
+      { id: "v-1000g", label: "1000g", priceModifier: 650 },
+    ],
   },
   {
-    id: "p-005",
-    slug: "butter-croissant",
-    name: "Butter Croissant",
-    category: "pastries",
-    price: 89,
-    shortDescription: "Flaky, buttery, layered croissant baked fresh.",
-    description:
-      "A classic French-style butter croissant with a crisp exterior and soft, layered interior. (Sample product — edit description and price.)",
+    id: "cake-strawberry-chocolate",
+    slug: "cake-strawberry-chocolate",
+    name: "Strawberry-Chocolate Cake",
+    category: "cakes",
+    price: 650,
+    shortDescription: "A classic strawberry-chocolate layered cake.",
+    description: "A classic strawberry-chocolate layered cake. Available in 500g and 1000g.",
     images: [
       {
-        src: "https://images.unsplash.com/photo-1509365465985-25d11c17e812?w=1000&q=80&auto=format&fit=crop",
-        alt: "Freshly baked butter croissant",
+        src: "/images/products/gold-leaf-chocolate-cake.jpg",
+        alt: "Strawberry-Chocolate cake from Joylicious",
       },
     ],
-    isFeatured: true,
-    tags: ["pastry", "breakfast"],
+    variants: [
+      { id: "v-500g", label: "500g", priceModifier: 0 },
+      { id: "v-1000g", label: "1000g", priceModifier: 650 },
+    ],
   },
   {
-    id: "p-006",
-    slug: "danish-pastry-assorted",
-    name: "Assorted Danish Pastries (Box of 4)",
-    category: "pastries",
-    price: 299,
-    shortDescription: "A mix of four fruit and cream danish pastries.",
-    description:
-      "An assorted box of four danish pastries with seasonal fruit and cream fillings. (Sample product — edit description and price.)",
+    id: "cake-almond-praline",
+    slug: "cake-almond-praline",
+    name: "Almond-Praline Cake",
+    category: "cakes",
+    price: 700,
+    shortDescription: "A classic almond-praline layered cake.",
+    description: "A classic almond-praline layered cake. Available in 500g and 1000g.",
     images: [
       {
-        src: "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1000&q=80&auto=format&fit=crop",
-        alt: "Assorted danish pastries in a box",
+        src: "/images/products/gold-leaf-chocolate-cake.jpg",
+        alt: "Almond-Praline cake from Joylicious",
       },
     ],
-    tags: ["pastry", "assorted"],
+    variants: [
+      { id: "v-500g", label: "500g", priceModifier: 0 },
+      { id: "v-1000g", label: "1000g", priceModifier: 700 },
+    ],
   },
   {
-    id: "p-007",
-    slug: "chocolate-chip-cookies",
-    name: "Chocolate Chip Cookies (Pack of 6)",
+    id: "cake-coconut",
+    slug: "cake-coconut",
+    name: "Coconut Cake",
+    category: "cakes",
+    price: 650,
+    shortDescription: "A classic coconut layered cake.",
+    description: "A classic coconut layered cake. Available in 500g and 1000g.",
+    images: [
+      {
+        src: "/images/products/pink-shell-bento-cake.jpg",
+        alt: "Coconut cake from Joylicious",
+      },
+    ],
+    variants: [
+      { id: "v-500g", label: "500g", priceModifier: 0 },
+      { id: "v-1000g", label: "1000g", priceModifier: 650 },
+    ],
+  },
+  {
+    id: "cake-blueberry",
+    slug: "cake-blueberry",
+    name: "Blueberry Cake",
+    category: "cakes",
+    price: 650,
+    shortDescription: "A classic blueberry layered cake.",
+    description: "A classic blueberry layered cake. Available in 500g and 1000g.",
+    images: [
+      {
+        src: "/images/products/purple-ombre-butterfly-cake.jpg",
+        alt: "Blueberry cake from Joylicious",
+      },
+    ],
+    variants: [
+      { id: "v-500g", label: "500g", priceModifier: 0 },
+      { id: "v-1000g", label: "1000g", priceModifier: 650 },
+    ],
+  },
+  {
+    id: "cake-black-current",
+    slug: "cake-black-current",
+    name: "Black Current Cake",
+    category: "cakes",
+    price: 600,
+    shortDescription: "A classic black current layered cake.",
+    description: "A classic black current layered cake. Available in 500g and 1000g.",
+    images: [
+      {
+        src: "/images/products/purple-ombre-butterfly-cake.jpg",
+        alt: "Black Current cake from Joylicious",
+      },
+    ],
+    variants: [
+      { id: "v-500g", label: "500g", priceModifier: 0 },
+      { id: "v-1000g", label: "1000g", priceModifier: 600 },
+    ],
+  },
+  {
+    id: "cake-butterscotch",
+    slug: "cake-butterscotch",
+    name: "Butterscotch Cake",
+    category: "cakes",
+    price: 600,
+    shortDescription: "A classic butterscotch layered cake.",
+    description: "A classic butterscotch layered cake. Available in 500g and 1000g.",
+    images: [
+      {
+        src: "/images/products/biscoff-caramel-loaf.jpg",
+        alt: "Butterscotch cake from Joylicious",
+      },
+    ],
+    variants: [
+      { id: "v-500g", label: "500g", priceModifier: 0 },
+      { id: "v-1000g", label: "1000g", priceModifier: 600 },
+    ],
+  },
+  {
+    id: "cake-biscoff",
+    slug: "cake-biscoff",
+    name: "Biscoff Cake",
+    category: "cakes",
+    price: 700,
+    shortDescription: "A classic biscoff layered cake.",
+    description: "A classic biscoff layered cake. Available in 500g and 1000g.",
+    images: [
+      {
+        src: "/images/products/biscoff-caramel-loaf.jpg",
+        alt: "Biscoff cake from Joylicious",
+      },
+    ],
+    variants: [
+      { id: "v-500g", label: "500g", priceModifier: 0 },
+      { id: "v-1000g", label: "1000g", priceModifier: 700 },
+    ],
+  },
+  {
+    id: "cookie-biscoff",
+    slug: "cookie-biscoff",
+    name: "Biscoff Cookies",
     category: "cookies",
-    price: 179,
-    shortDescription: "Classic chewy chocolate chip cookies.",
-    description:
-      "A pack of six chewy, golden-baked chocolate chip cookies made with real chocolate chunks. (Sample product — edit description and price.)",
+    price: 400,
+    shortDescription: "A 2500g pack of biscoff cookies.",
+    description: "A 2500g pack of biscoff cookies, baked fresh.",
     images: [
       {
-        src: "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=1000&q=80&auto=format&fit=crop",
-        alt: "Stack of chocolate chip cookies",
+        src: "https://images.unsplash.com/photo-1571165841024-2ce92069301d?w=1000&q=80&auto=format&fit=crop",
+        alt: "Biscoff cookies from Joylicious",
       },
     ],
     isFeatured: true,
-    tags: ["cookie", "chocolate"],
   },
   {
-    id: "p-008",
-    slug: "oatmeal-raisin-cookies",
-    name: "Oatmeal Raisin Cookies (Pack of 6)",
+    id: "cookie-coffee-butter",
+    slug: "cookie-coffee-butter",
+    name: "Coffee Butter Cookies",
     category: "cookies",
-    price: 169,
-    shortDescription: "Wholesome oatmeal cookies with raisins.",
-    description:
-      "Soft-baked oatmeal cookies with raisins, offering a comforting everyday treat. (Sample product — edit description and price.)",
+    price: 350,
+    shortDescription: "A 2500g pack of coffee butter cookies.",
+    description: "A 2500g pack of coffee butter cookies, baked fresh.",
     images: [
       {
-        src: "https://images.unsplash.com/photo-1590080875515-8a3a8dc5735e?w=1000&q=80&auto=format&fit=crop",
-        alt: "Oatmeal raisin cookies on parchment paper",
+        src: "https://images.unsplash.com/photo-1571165841024-2ce92069301d?w=1000&q=80&auto=format&fit=crop",
+        alt: "Coffee Butter cookies from Joylicious",
       },
     ],
-    tags: ["cookie", "oatmeal"],
   },
   {
-    id: "p-009",
-    slug: "sourdough-loaf",
-    name: "Classic Sourdough Loaf",
-    category: "bread",
-    price: 229,
-    shortDescription: "Naturally leavened sourdough with a crisp crust.",
-    description:
-      "A naturally leavened sourdough loaf with a crisp crust and an open, airy crumb. (Sample product — edit description and price.)",
+    id: "cookie-choco-chip",
+    slug: "cookie-choco-chip",
+    name: "Choco-Chip Cookies",
+    category: "cookies",
+    price: 300,
+    shortDescription: "A 2500g pack of choco-chip cookies.",
+    description: "A 2500g pack of choco-chip cookies, baked fresh.",
     images: [
       {
-        src: "https://images.unsplash.com/photo-1585478259715-4d3a5f7fa628?w=1000&q=80&auto=format&fit=crop",
-        alt: "Sourdough bread loaf with crisp crust",
+        src: "https://images.unsplash.com/photo-1571165841024-2ce92069301d?w=1000&q=80&auto=format&fit=crop",
+        alt: "Choco-Chip cookies from Joylicious",
       },
     ],
-    isFeatured: true,
-    tags: ["bread", "sourdough"],
   },
   {
-    id: "p-010",
-    slug: "whole-wheat-bread",
-    name: "Whole Wheat Sandwich Bread",
-    category: "bread",
-    price: 129,
-    shortDescription: "Soft whole wheat loaf, ideal for sandwiches.",
-    description:
-      "A soft, everyday whole wheat loaf baked for sandwiches and toast. (Sample product — edit description and price.)",
+    id: "cookie-dry-fruit",
+    slug: "cookie-dry-fruit",
+    name: "Dry Fruit Cookies",
+    category: "cookies",
+    price: 350,
+    shortDescription: "A 2500g pack of dry fruit cookies.",
+    description: "A 2500g pack of dry fruit cookies, baked fresh.",
     images: [
       {
-        src: "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1000&q=80&auto=format&fit=crop",
-        alt: "Sliced whole wheat sandwich bread",
+        src: "https://images.unsplash.com/photo-1571165841024-2ce92069301d?w=1000&q=80&auto=format&fit=crop",
+        alt: "Dry Fruit cookies from Joylicious",
       },
     ],
-    tags: ["bread", "everyday"],
   },
   {
-    id: "p-011",
-    slug: "custom-birthday-cake",
-    name: "Custom Birthday Cake",
-    category: "custom-cakes",
-    price: 899,
-    shortDescription: "A personalised cake designed for birthdays.",
-    description:
-      "A fully customisable birthday cake — choose your size, flavour, design preference, and message. Use the Custom Cake Order page for full personalisation options. (Sample product — edit description and starting price.)",
+    id: "cookie-nutella",
+    slug: "cookie-nutella",
+    name: "Nutella Cookies",
+    category: "cookies",
+    price: 400,
+    shortDescription: "A 2500g pack of nutella cookies.",
+    description: "A 2500g pack of nutella cookies, baked fresh.",
     images: [
       {
-        src: "https://images.unsplash.com/photo-1535141192574-5d4897c12636?w=1000&q=80&auto=format&fit=crop",
-        alt: "Custom decorated birthday cake",
+        src: "https://images.unsplash.com/photo-1571165841024-2ce92069301d?w=1000&q=80&auto=format&fit=crop",
+        alt: "Nutella cookies from Joylicious",
+      },
+    ],
+  },
+  {
+    id: "tart-chocobliss",
+    slug: "tart-chocobliss",
+    name: "Chocobliss Tart",
+    category: "tarts",
+    price: 120,
+    shortDescription: "A chocobliss tart with a crisp base.",
+    description: "A chocobliss tart with a crisp base. Available in Small and Medium.",
+    images: [
+      {
+        src: "https://images.unsplash.com/photo-1670819916757-e8d5935a6c65?w=1000&q=80&auto=format&fit=crop",
+        alt: "Chocobliss tart from Joylicious",
       },
     ],
     variants: [
-      { id: "v-one", label: "1 kg", priceModifier: 0 },
-      { id: "v-two", label: "2 kg", priceModifier: 750 },
-      { id: "v-three", label: "3 kg", priceModifier: 1500 },
+      { id: "v-small", label: "Small", priceModifier: 0 },
+      { id: "v-medium", label: "Medium", priceModifier: 60 },
     ],
-    isFeatured: true,
-    isCustomisable: true,
-    tags: ["custom", "birthday"],
   },
   {
-    id: "p-012",
-    slug: "custom-anniversary-cake",
-    name: "Custom Anniversary Cake",
-    category: "custom-cakes",
-    price: 949,
-    shortDescription: "A personalised cake designed for anniversaries.",
-    description:
-      "A customisable anniversary cake — choose your size, flavour, and design preference. Use the Custom Cake Order page for full personalisation options. (Sample product — edit description and starting price.)",
+    id: "tart-fruit-punch",
+    slug: "tart-fruit-punch",
+    name: "Fruit Punch Tart",
+    category: "tarts",
+    price: 120,
+    shortDescription: "A fruit punch tart with a crisp base.",
+    description: "A fruit punch tart with a crisp base. Available in Small and Medium.",
     images: [
       {
-        src: "https://images.unsplash.com/photo-1621303837174-89787a7d4729?w=1000&q=80&auto=format&fit=crop",
-        alt: "Custom decorated anniversary cake",
+        src: "https://images.unsplash.com/photo-1670819916757-e8d5935a6c65?w=1000&q=80&auto=format&fit=crop",
+        alt: "Fruit Punch tart from Joylicious",
       },
     ],
     variants: [
-      { id: "v-one", label: "1 kg", priceModifier: 0 },
-      { id: "v-two", label: "2 kg", priceModifier: 750 },
+      { id: "v-small", label: "Small", priceModifier: 0 },
+      { id: "v-medium", label: "Medium", priceModifier: 60 },
     ],
-    isCustomisable: true,
-    tags: ["custom", "anniversary"],
+  },
+  {
+    id: "tart-biscoff",
+    slug: "tart-biscoff",
+    name: "Biscoff Tart",
+    category: "tarts",
+    price: 140,
+    shortDescription: "A biscoff tart with a crisp base.",
+    description: "A biscoff tart with a crisp base. Available in Small and Medium.",
+    images: [
+      {
+        src: "https://images.unsplash.com/photo-1670819916757-e8d5935a6c65?w=1000&q=80&auto=format&fit=crop",
+        alt: "Biscoff tart from Joylicious",
+      },
+    ],
+    variants: [
+      { id: "v-small", label: "Small", priceModifier: 0 },
+      { id: "v-medium", label: "Medium", priceModifier: 60 },
+    ],
+  },
+  {
+    id: "tart-strawberry",
+    slug: "tart-strawberry",
+    name: "Strawberry Tart",
+    category: "tarts",
+    price: 120,
+    shortDescription: "A strawberry tart with a crisp base.",
+    description: "A strawberry tart with a crisp base. Available in Small and Medium.",
+    images: [
+      {
+        src: "https://images.unsplash.com/photo-1670819916757-e8d5935a6c65?w=1000&q=80&auto=format&fit=crop",
+        alt: "Strawberry tart from Joylicious",
+      },
+    ],
+    variants: [
+      { id: "v-small", label: "Small", priceModifier: 0 },
+      { id: "v-medium", label: "Medium", priceModifier: 60 },
+    ],
+  },
+  {
+    id: "tart-pineapple",
+    slug: "tart-pineapple",
+    name: "Pineapple Tart",
+    category: "tarts",
+    price: 120,
+    shortDescription: "A pineapple tart with a crisp base.",
+    description: "A pineapple tart with a crisp base. Available in Small and Medium.",
+    images: [
+      {
+        src: "https://images.unsplash.com/photo-1670819916757-e8d5935a6c65?w=1000&q=80&auto=format&fit=crop",
+        alt: "Pineapple tart from Joylicious",
+      },
+    ],
+    variants: [
+      { id: "v-small", label: "Small", priceModifier: 0 },
+      { id: "v-medium", label: "Medium", priceModifier: 60 },
+    ],
+  },
+  {
+    id: "tart-blueberry",
+    slug: "tart-blueberry",
+    name: "Blueberry Tart",
+    category: "tarts",
+    price: 140,
+    shortDescription: "A blueberry tart with a crisp base.",
+    description: "A blueberry tart with a crisp base. Available in Small and Medium.",
+    images: [
+      {
+        src: "https://images.unsplash.com/photo-1670819916757-e8d5935a6c65?w=1000&q=80&auto=format&fit=crop",
+        alt: "Blueberry tart from Joylicious",
+      },
+    ],
+    variants: [
+      { id: "v-small", label: "Small", priceModifier: 0 },
+      { id: "v-medium", label: "Medium", priceModifier: 60 },
+    ],
+  },
+  {
+    id: "cheesecake-4-in-1",
+    slug: "cheesecake-4-in-1",
+    name: "4 in 1 Cheesecake",
+    category: "cheesecakes",
+    price: 1200,
+    shortDescription: "A baked 4 in 1 cheesecake.",
+    description: "A baked 4 in 1 cheesecake. Available in 600g and 1200g.",
+    images: [
+      {
+        src: "/images/products/mixed-cheesecake-wheel.jpg",
+        alt: "4 in 1 cheesecake from Joylicious",
+      },
+    ],
+    variants: [
+      { id: "v-600g", label: "600g", priceModifier: 0 },
+      { id: "v-1200g", label: "1200g", priceModifier: 1000 },
+    ],
+    isFeatured: true,
+  },
+  {
+    id: "cheesecake-biscoff",
+    slug: "cheesecake-biscoff",
+    name: "Biscoff Cheesecake",
+    category: "cheesecakes",
+    price: 1000,
+    shortDescription: "A baked biscoff cheesecake.",
+    description: "A baked biscoff cheesecake. Available in 600g and 1200g.",
+    images: [
+      {
+        src: "/images/products/mixed-cheesecake-wheel.jpg",
+        alt: "Biscoff cheesecake from Joylicious",
+      },
+    ],
+    variants: [
+      { id: "v-600g", label: "600g", priceModifier: 0 },
+      { id: "v-1200g", label: "1200g", priceModifier: 1000 },
+    ],
+  },
+  {
+    id: "cheesecake-tiramisu",
+    slug: "cheesecake-tiramisu",
+    name: "Tiramisu Cheesecake",
+    category: "cheesecakes",
+    price: 1000,
+    shortDescription: "A baked tiramisu cheesecake.",
+    description: "A baked tiramisu cheesecake. Available in 600g and 1200g.",
+    images: [
+      {
+        src: "/images/products/mixed-cheesecake-wheel.jpg",
+        alt: "Tiramisu cheesecake from Joylicious",
+      },
+    ],
+    variants: [
+      { id: "v-600g", label: "600g", priceModifier: 0 },
+      { id: "v-1200g", label: "1200g", priceModifier: 1000 },
+    ],
+  },
+  {
+    id: "cheesecake-strawberry",
+    slug: "cheesecake-strawberry",
+    name: "Strawberry Cheesecake",
+    category: "cheesecakes",
+    price: 1000,
+    shortDescription: "A baked strawberry cheesecake.",
+    description: "A baked strawberry cheesecake. Available in 600g and 1200g.",
+    images: [
+      {
+        src: "/images/products/mixed-cheesecake-wheel.jpg",
+        alt: "Strawberry cheesecake from Joylicious",
+      },
+    ],
+    variants: [
+      { id: "v-600g", label: "600g", priceModifier: 0 },
+      { id: "v-1200g", label: "1200g", priceModifier: 1000 },
+    ],
+  },
+  {
+    id: "cheesecake-pistachio",
+    slug: "cheesecake-pistachio",
+    name: "Pistachio Cheesecake",
+    category: "cheesecakes",
+    price: 1200,
+    shortDescription: "A baked pistachio cheesecake.",
+    description: "A baked pistachio cheesecake. Available in 600g and 1200g.",
+    images: [
+      {
+        src: "/images/products/sliced-pistachio-choco-biscoff-cake.jpg",
+        alt: "Pistachio cheesecake from Joylicious",
+      },
+    ],
+    variants: [
+      { id: "v-600g", label: "600g", priceModifier: 0 },
+      { id: "v-1200g", label: "1200g", priceModifier: 1000 },
+    ],
+    isFeatured: true,
+  },
+  {
+    id: "cheesecake-snickers",
+    slug: "cheesecake-snickers",
+    name: "Snickers Cheesecake",
+    category: "cheesecakes",
+    price: 1000,
+    shortDescription: "A baked snickers cheesecake.",
+    description: "A baked snickers cheesecake. Available in 600g and 1200g.",
+    images: [
+      {
+        src: "/images/products/mixed-cheesecake-wheel.jpg",
+        alt: "Snickers cheesecake from Joylicious",
+      },
+    ],
+    variants: [
+      { id: "v-600g", label: "600g", priceModifier: 0 },
+      { id: "v-1200g", label: "1200g", priceModifier: 1000 },
+    ],
+  },
+  {
+    id: "cheesecake-mango",
+    slug: "cheesecake-mango",
+    name: "Mango Cheesecake",
+    category: "cheesecakes",
+    price: 1000,
+    shortDescription: "A baked mango cheesecake.",
+    description: "A baked mango cheesecake. Available in 600g and 1200g.",
+    images: [
+      {
+        src: "/images/products/mixed-cheesecake-wheel.jpg",
+        alt: "Mango cheesecake from Joylicious",
+      },
+    ],
+    variants: [
+      { id: "v-600g", label: "600g", priceModifier: 0 },
+      { id: "v-1200g", label: "1200g", priceModifier: 1000 },
+    ],
+  },
+  {
+    id: "cheesecake-blueberry",
+    slug: "cheesecake-blueberry",
+    name: "Blueberry Cheesecake",
+    category: "cheesecakes",
+    price: 1000,
+    shortDescription: "A baked blueberry cheesecake.",
+    description: "A baked blueberry cheesecake. Available in 600g and 1200g.",
+    images: [
+      {
+        src: "/images/products/mixed-cheesecake-wheel.jpg",
+        alt: "Blueberry cheesecake from Joylicious",
+      },
+    ],
+    variants: [
+      { id: "v-600g", label: "600g", priceModifier: 0 },
+      { id: "v-1200g", label: "1200g", priceModifier: 1000 },
+    ],
   },
 ];
 

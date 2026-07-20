@@ -7,6 +7,7 @@ import { ShoppingBag, MessageSquareText, Check } from "lucide-react";
 import { Product } from "@/types";
 import { formatPrice, buildCartLineId } from "@/lib/utils";
 import { useCart } from "@/lib/cart-context";
+import { siteConfig } from "@/lib/site-config";
 import { Button } from "@/components/ui/Button";
 import { QuantitySelector } from "@/components/product/QuantitySelector";
 import { TextAreaField } from "@/components/ui/FormFields";
@@ -29,7 +30,7 @@ export function ProductDetailsClient({ product }: { product: Product }) {
 
   const enquiryMessage = useMemo(() => {
     const variantText = selectedVariant ? ` (${selectedVariant.label})` : "";
-    return `Hi Cupins, I'd like to enquire about: ${product.name}${variantText}, Qty: ${quantity}.`;
+    return `Hi ${siteConfig.name}, I'd like to enquire about: ${product.name}${variantText}, Qty: ${quantity}.`;
   }, [product.name, selectedVariant, quantity]);
 
   function handleAddToCart() {
@@ -107,11 +108,7 @@ export function ProductDetailsClient({ product }: { product: Product }) {
 
         {product.variants && product.variants.length > 0 && (
           <div className="mt-6">
-            <span className="block text-sm font-semibold text-choc-800 mb-2">
-              {product.category === "custom-cakes" || product.isCustomisable
-                ? "Cake Size"
-                : "Size / Variation"}
-            </span>
+            <span className="block text-sm font-semibold text-choc-800 mb-2">Size</span>
             <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Select size">
               {product.variants.map((variant) => {
                 const isSelected = variant.id === selectedVariantId;

@@ -24,24 +24,26 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} | Freshly Baked Happiness for Every Occasion`,
+    default: `${siteConfig.name} | ${siteConfig.tagline}`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
   keywords: [
     "bakery",
     "cakes",
-    "cupcakes",
-    "pastries",
+    "bento cakes",
+    "cheesecakes",
+    "mousse",
+    "brownies",
     "cookies",
-    "bread",
+    "tarts",
     "custom cakes",
     siteConfig.name,
   ],
   openGraph: {
     type: "website",
     siteName: siteConfig.name,
-    title: `${siteConfig.name} | Freshly Baked Happiness for Every Occasion`,
+    title: `${siteConfig.name} | ${siteConfig.tagline}`,
     description: siteConfig.description,
     url: siteConfig.url,
     images: [
@@ -55,7 +57,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} | Freshly Baked Happiness for Every Occasion`,
+    title: `${siteConfig.name} | ${siteConfig.tagline}`,
     description: siteConfig.description,
   },
   alternates: {

@@ -11,7 +11,7 @@ export function ContactCTA() {
             Have a Question or Ready to Order?
           </h2>
           <p className="mt-4 text-cream/75 max-w-lg mx-auto text-balance">
-            Reach out to Cupins directly — we&apos;re happy to help with your order.
+            Reach out to {siteConfig.name} directly — we&apos;re happy to help with your order.
           </p>
 
           <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-2 text-cream/90 text-sm">

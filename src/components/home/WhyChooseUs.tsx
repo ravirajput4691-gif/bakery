@@ -1,5 +1,6 @@
 import { Wheat, Sparkles, MessageSquareText, Cake, Heart } from "lucide-react";
 import { SectionHeading } from "@/components/ui/Feedback";
+import { siteConfig } from "@/lib/site-config";
 
 const points = [
   {
@@ -34,8 +35,8 @@ export function WhyChooseUs() {
     <section className="py-16 md:py-24 bg-beige/40">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="Why Cupins"
-          title="Why Choose Cupins"
+          eyebrow={`Why ${siteConfig.name}`}
+          title={`Why Choose ${siteConfig.name}`}
           description="A few reasons customers come back to us for their baking needs."
         />
 

@@ -16,8 +16,8 @@ export function CustomCakeTeaser() {
         <div className="grid md:grid-cols-2 gap-10 md:gap-16 items-center">
           <div className="relative rounded-3xl overflow-hidden aspect-[4/3] shadow-lg order-2 md:order-1">
             <Image
-              src="https://images.unsplash.com/photo-1535141192574-5d4897c12636?w=1000&q=80&auto=format&fit=crop"
-              alt="Custom decorated celebration cake"
+              src="/images/products/purple-ombre-butterfly-cake.jpg"
+              alt="Custom decorated ombre cake with butterfly detailing, by Joylicious"
               fill
               sizes="(max-width: 768px) 100vw, 50vw"
               className="object-cover"

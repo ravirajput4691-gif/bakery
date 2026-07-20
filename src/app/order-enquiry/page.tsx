@@ -3,10 +3,11 @@ import { Suspense } from "react";
 import { OrderEnquiryForm } from "@/components/forms/OrderEnquiryForm";
 import { SectionHeading } from "@/components/ui/Feedback";
 import { LoadingSpinner } from "@/components/ui/Feedback";
+import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Order Enquiry",
-  description: "Submit an order enquiry to Cupins with your product details, preferred date, and cart summary.",
+  description: `Submit an order enquiry to ${siteConfig.name} with your product details, preferred date, and cart summary.`,
   alternates: { canonical: "/order-enquiry" },
   robots: { index: false, follow: true },
 };

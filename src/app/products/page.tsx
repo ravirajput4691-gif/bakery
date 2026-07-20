@@ -7,7 +7,7 @@ import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "All Products",
-  description: `Browse the full range of cakes, cupcakes, pastries, cookies, bread, and custom cakes from ${siteConfig.name}.`,
+  description: `Browse the full range of cakes, bento cakes, cheesecakes, mousse, brownies, cookies, and tarts from ${siteConfig.name}.`,
   alternates: { canonical: "/products" },
 };
 
@@ -18,7 +18,7 @@ export default function ProductsPage() {
         align="left"
         eyebrow="Our Menu"
         title="All Products"
-        description="Browse cakes, cupcakes, pastries, cookies, bread, and custom cake options."
+        description="Browse cakes, bento cakes, cheesecakes, mousse, brownies, cookies, and tarts."
         className="mb-8"
       />
       <Suspense fallback={<ProductGridSkeleton />}>

@@ -1,51 +1,65 @@
 import { ProductCategory } from "@/types";
 
 /**
- * EDITABLE SAMPLE DATA
- * Replace names, descriptions, and images with real category content.
+ * Category list reflecting Joylicious's actual menu lineup.
+ * Images: local files under /public/images/products are real
+ * Joylicious product photos; images.unsplash.com URLs are used
+ * only where a clean product-specific photo wasn't available.
  */
 export const categories: ProductCategory[] = [
   {
     slug: "cakes",
     name: "Cakes",
-    description: "Layered and celebration cakes for every occasion.",
-    image:
-      "https://images.unsplash.com/photo-1621303837174-89787a7d4729?w=800&q=80&auto=format&fit=crop",
+    description: "Layered celebration cakes in 500g and 1kg sizes.",
+    image: "/images/products/gold-leaf-chocolate-cake.jpg",
   },
   {
-    slug: "cupcakes",
-    name: "Cupcakes",
-    description: "Individually frosted cupcakes in a range of flavours.",
-    image:
-      "https://images.unsplash.com/photo-1614707267537-b85aaf00c4b7?w=800&q=80&auto=format&fit=crop",
+    slug: "bento-cakes",
+    name: "Bento Cakes",
+    description: "Personal-size cakes, perfect for small celebrations.",
+    image: "/images/products/pink-shell-bento-cake.jpg",
   },
   {
-    slug: "pastries",
-    name: "Pastries",
-    description: "Flaky, buttery pastries baked fresh.",
-    image:
-      "https://images.unsplash.com/photo-1509365465985-25d11c17e812?w=800&q=80&auto=format&fit=crop",
+    slug: "cheesecakes",
+    name: "Cheesecakes",
+    description: "Baked cheesecakes in 600g and 1.2kg sizes.",
+    image: "/images/products/mixed-cheesecake-wheel.jpg",
+  },
+  {
+    slug: "cheesecake-shots",
+    name: "Cheesecake Shots",
+    description: "Individual cheesecake cups in Small, Medium, and Large.",
+    image: "/images/products/strawberry-cheesecake-shot.jpg",
+  },
+  {
+    slug: "cheesecake-tubs",
+    name: "Cheesecake Tubs",
+    description: "Shareable cheesecake tubs in Medium and Large.",
+    image: "/images/products/pistachio-cheesecake-tub.jpg",
+  },
+  {
+    slug: "mousse",
+    name: "Mousse",
+    description: "Silky mousse cups in Small and Medium.",
+    image: "/images/products/pistachio-mousse-loaf.jpg",
+  },
+  {
+    slug: "brownies",
+    name: "Brownie Goodness",
+    description: "Brownies, brownie crumble, parfait, and dry loaf cake.",
+    image: "https://images.unsplash.com/photo-1688577727939-3c065e99890b?w=800&q=80&auto=format&fit=crop",
   },
   {
     slug: "cookies",
     name: "Cookies",
-    description: "Classic and specialty cookies, boxed or loose.",
-    image:
-      "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=800&q=80&auto=format&fit=crop",
+    description: "Bulk-pack cookies in a range of flavours.",
+    image: "https://images.unsplash.com/photo-1571165841024-2ce92069301d?w=800&q=80&auto=format&fit=crop",
   },
   {
-    slug: "bread",
-    name: "Bread",
-    description: "Everyday and artisan breads baked in-house.",
-    image:
-      "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=800&q=80&auto=format&fit=crop",
-  },
-  {
-    slug: "custom-cakes",
-    name: "Custom Cakes",
-    description: "Personalised cakes designed for your occasion.",
-    image:
-      "https://images.unsplash.com/photo-1535141192574-5d4897c12636?w=800&q=80&auto=format&fit=crop",
+    slug: "tarts",
+    name: "Tarts",
+    description: "Individual tarts in Small and Medium.",
+    image: "https://images.unsplash.com/photo-1670819916757-e8d5935a6c65?w=800&q=80&auto=format&fit=crop",
   },
 ];
 

@@ -12,11 +12,11 @@ import { getFeaturedProducts } from "@/data/products";
 import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
-  title: `${siteConfig.name} | Bakery for Cakes, Cupcakes, Pastries & More`,
+  title: `${siteConfig.name} | Cakes, Cheesecakes, Mousse & More`,
   description: siteConfig.description,
   alternates: { canonical: "/" },
   openGraph: {
-    title: `${siteConfig.name} | Freshly Baked Happiness for Every Occasion`,
+    title: `${siteConfig.name} | ${siteConfig.tagline}`,
     description: siteConfig.description,
     url: siteConfig.url,
     type: "website",
@@ -35,9 +35,9 @@ export default function HomePage() {
           <SectionHeading
             eyebrow="Browse"
             title="Shop by Category"
-            description="From celebration cakes to everyday bread, find exactly what you're looking for."
+            description="From celebration cakes to bento cakes and cheesecakes, find exactly what you're looking for."
           />
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 md:gap-5">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4 md:gap-5">
             {categories.map((category) => (
               <CategoryCard key={category.slug} category={category} />
             ))}

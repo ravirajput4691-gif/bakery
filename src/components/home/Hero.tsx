@@ -23,7 +23,7 @@ export function Hero() {
             {siteConfig.name} Bakery
           </span>
           <h1 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-choc-900 leading-[1.1] text-balance">
-            Freshly Baked Happiness for Every Occasion
+            Joy in Every Bite
           </h1>
           <p className="mt-6 text-base md:text-lg text-choc-700 max-w-xl mx-auto text-balance">
             {siteConfig.description}

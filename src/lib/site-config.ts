@@ -3,24 +3,21 @@
  *  SITE CONFIGURATION — EDIT THIS FILE TO REBRAND THE SITE
  * ============================================================
  * All business-identifying details live here in one place.
- * Only real, provided details are included. Do NOT add an
- * address, founder info, certifications, or stats unless they
- * are actually supplied by the business owner.
  */
 
 export const siteConfig = {
-  name: "Cupins",
-  tagline: "Freshly Baked Happiness for Every Occasion",
+  name: "Joylicious",
+  tagline: "Joy in Every Bite",
   description:
-    "Cupins is a bakery brand crafting cakes, cupcakes, pastries, cookies, bread, and customised cakes for celebrations and everyday treats.",
+    "Joylicious is a bakery brand crafting cakes, bento cakes, cheesecakes, mousse, brownies, cookies, and tarts for celebrations and everyday treats.",
 
   // Contact details (provided by the business — keep formatting exact)
   contact: {
-    phone: "17841348912", // Displayed and used exactly as provided
-    phoneHref: "tel:+17841348912",
-    whatsappHref: "https://wa.me/17841348912",
-    email: "rfiuhfgysu@mail.in",
-    emailHref: "mailto:rfiuhfgysu@mail.in",
+    phone: "9554875020", // Displayed exactly as provided
+    phoneHref: "tel:+919554875020",
+    whatsappHref: "https://wa.me/919554875020",
+    email: "ravirajput4691@gmail.com",
+    emailHref: "mailto:ravirajput4691@gmail.com",
   },
 
   // No physical address has been provided. Keep null until supplied.
@@ -32,7 +29,7 @@ export const siteConfig = {
 
   // Used for canonical URLs / metadata / sitemap / structured data.
   // Replace with the real production domain before deploying.
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://example-cupins.vercel.app",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://joylicious.vercel.app",
 
   currency: {
     code: "INR",
