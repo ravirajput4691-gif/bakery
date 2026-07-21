@@ -3,6 +3,7 @@ import { orderEnquirySchema, formatZodErrors } from "@/lib/validation";
 import { sanitizeObjectStrings } from "@/lib/sanitize";
 import { checkRateLimit, getClientKey } from "@/lib/rate-limit";
 import { submissionsStore } from "@/lib/submissions-store";
+import { sendWhatsAppNotification, formatOrderEnquiryMessage } from "@/lib/whatsapp-notify";
 import { ApiResponse } from "@/types";
 
 export async function POST(request: NextRequest) {
@@ -61,6 +62,8 @@ export async function POST(request: NextRequest) {
     const sanitized = sanitizeObjectStrings(result.data);
 
     const record = await submissionsStore.insert("order-enquiry", sanitized);
+
+    sendWhatsAppNotification(formatOrderEnquiryMessage(sanitized)).catch(() => {});
 
     const response: ApiResponse<{ id: string }> = {
       success: true,

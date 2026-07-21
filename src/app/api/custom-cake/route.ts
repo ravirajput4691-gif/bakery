@@ -3,6 +3,7 @@ import { customCakeSchema, formatZodErrors } from "@/lib/validation";
 import { sanitizeObjectStrings } from "@/lib/sanitize";
 import { checkRateLimit, getClientKey } from "@/lib/rate-limit";
 import { submissionsStore } from "@/lib/submissions-store";
+import { sendWhatsAppNotification, formatCustomCakeMessage } from "@/lib/whatsapp-notify";
 import { ApiResponse } from "@/types";
 
 export async function POST(request: NextRequest) {
@@ -57,6 +58,10 @@ export async function POST(request: NextRequest) {
 
     const sanitized = sanitizeObjectStrings(result.data);
     const record = await submissionsStore.insert("custom-cake", sanitized);
+
+    // Fire-and-forget: notification delivery never blocks or fails the
+    // customer's submission, even if WhatsApp isn't configured yet.
+    sendWhatsAppNotification(formatCustomCakeMessage(sanitized)).catch(() => {});
 
     const response: ApiResponse<{ id: string }> = {
       success: true,
