@@ -59,7 +59,9 @@ export async function POST(request: NextRequest) {
     const sanitized = sanitizeObjectStrings(result.data);
     const record = await submissionsStore.insert("contact", sanitized);
 
-    sendWhatsAppNotification(formatContactMessage(sanitized)).catch(() => {});
+    const contactMessage = formatContactMessage(sanitized);
+    console.log(`[submission:contact] ${record.id}\n${contactMessage}`);
+    sendWhatsAppNotification(contactMessage).catch(() => {});
 
     const response: ApiResponse<{ id: string }> = {
       success: true,

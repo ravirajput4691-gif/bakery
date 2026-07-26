@@ -61,7 +61,9 @@ export async function POST(request: NextRequest) {
 
     // Fire-and-forget: notification delivery never blocks or fails the
     // customer's submission, even if WhatsApp isn't configured yet.
-    sendWhatsAppNotification(formatCustomCakeMessage(sanitized)).catch(() => {});
+    const cakeMessage = formatCustomCakeMessage(sanitized);
+    console.log(`[submission:custom-cake] ${record.id}\n${cakeMessage}`);
+    sendWhatsAppNotification(cakeMessage).catch(() => {});
 
     const response: ApiResponse<{ id: string }> = {
       success: true,

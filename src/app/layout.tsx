@@ -18,7 +18,7 @@ import { CartDrawer } from "@/components/cart/CartDrawer";
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#fdf8f1",
+  themeColor: "#f5f2fb",
 };
 
 export const metadata: Metadata = {

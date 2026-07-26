@@ -63,7 +63,9 @@ export async function POST(request: NextRequest) {
 
     const record = await submissionsStore.insert("order-enquiry", sanitized);
 
-    sendWhatsAppNotification(formatOrderEnquiryMessage(sanitized)).catch(() => {});
+    const enquiryMessage = formatOrderEnquiryMessage(sanitized);
+    console.log(`[submission:order-enquiry] ${record.id}\n${enquiryMessage}`);
+    sendWhatsAppNotification(enquiryMessage).catch(() => {});
 
     const response: ApiResponse<{ id: string }> = {
       success: true,
