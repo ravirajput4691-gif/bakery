@@ -4,17 +4,17 @@ import { Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const baseStyles =
-  "inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.98]";
+  "inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-all duration-300 ease-out disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.98] hover:scale-[1.02] btn-shine";
 
 const variantStyles = {
   primary:
-    "bg-choc-800 text-warm-white hover:bg-choc-900 shadow-md shadow-choc-900/10 hover:shadow-lg hover:shadow-choc-900/15",
+    "bg-choc-800 text-warm-white hover:bg-choc-900 shadow-md shadow-choc-900/10 hover:shadow-xl hover:shadow-choc-600/30",
   secondary:
-    "bg-pink-500 text-warm-white hover:bg-pink-700 shadow-md shadow-pink-700/15 hover:shadow-lg",
+    "bg-pink-500 text-warm-white hover:bg-pink-700 shadow-md shadow-pink-700/15 hover:shadow-xl hover:shadow-pink-500/40",
   outline:
-    "border-2 border-choc-800 text-choc-800 hover:bg-choc-800 hover:text-warm-white bg-transparent",
+    "border-2 border-choc-800 text-choc-800 hover:bg-choc-800 hover:text-warm-white bg-transparent hover:shadow-lg hover:shadow-choc-600/20",
   ghost: "text-choc-800 hover:bg-beige",
-  whatsapp: "bg-[#25D366] text-white hover:bg-[#1fb855] shadow-md shadow-green-900/10",
+  whatsapp: "bg-[#25D366] text-white hover:bg-[#1fb855] shadow-md shadow-green-900/10 hover:shadow-xl hover:shadow-green-500/30",
 };
 
 const sizeStyles = {

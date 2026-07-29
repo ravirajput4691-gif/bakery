@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
 import { navLinks, siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 import { CartIconButton } from "@/components/cart/CartIconButton";
@@ -11,12 +12,28 @@ import { MobileMenu } from "./MobileMenu";
 
 export function Navbar() {
   const pathname = usePathname();
+  const prefersReduced = useReducedMotion();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isHidden, setIsHidden] = useState(false);
+  const lastScrollY = useRef(0);
 
   useEffect(() => {
     function handleScroll() {
-      setIsScrolled(window.scrollY > 8);
+      const currentY = window.scrollY;
+      setIsScrolled(currentY > 8);
+
+      // Hide on scroll down, reveal on scroll up. Small threshold avoids
+      // jitter from tiny scroll movements; always shown near the top.
+      const delta = currentY - lastScrollY.current;
+      if (currentY < 80) {
+        setIsHidden(false);
+      } else if (delta > 6) {
+        setIsHidden(true);
+      } else if (delta < -6) {
+        setIsHidden(false);
+      }
+      lastScrollY.current = currentY;
     }
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
@@ -31,12 +48,12 @@ export function Navbar() {
       >
         Skip to main content
       </a>
-      <header
+      <motion.header
+        animate={{ y: isHidden && !prefersReduced ? "-100%" : "0%" }}
+        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
         className={cn(
-          "sticky top-0 z-40 w-full transition-all duration-300 border-b",
-          isScrolled
-            ? "bg-warm-white/90 backdrop-blur-md border-beige-dark shadow-sm"
-            : "bg-warm-white/70 backdrop-blur-sm border-transparent"
+          "sticky top-0 z-40 w-full transition-shadow duration-300",
+          isScrolled ? "glass-surface shadow-sm" : "bg-transparent border-b border-transparent"
         )}
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -58,12 +75,17 @@ export function Navbar() {
                     href={link.href}
                     aria-current={isActive ? "page" : undefined}
                     className={cn(
-                      "px-4 py-2 rounded-full text-sm font-medium transition-colors",
-                      isActive
-                        ? "bg-beige text-choc-900"
-                        : "text-choc-700 hover:bg-beige/70 hover:text-choc-900"
+                      "relative px-4 py-2 rounded-full text-sm font-medium transition-colors",
+                      isActive ? "text-choc-900" : "text-choc-700 hover:text-choc-900"
                     )}
                   >
+                    {isActive && (
+                      <motion.span
+                        layoutId="nav-active-pill"
+                        className="absolute inset-0 bg-beige rounded-full -z-10"
+                        transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                      />
+                    )}
                     {link.label}
                   </Link>
                 );
@@ -83,7 +105,7 @@ export function Navbar() {
             </div>
           </div>
         </div>
-      </header>
+      </motion.header>
 
       <MobileMenu isOpen={isMobileMenuOpen} onClose={() => setIsMobileMenuOpen(false)} />
     </>

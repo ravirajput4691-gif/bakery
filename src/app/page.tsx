@@ -7,6 +7,7 @@ import { SectionHeading } from "@/components/ui/Feedback";
 import { CategoryCard } from "@/components/product/CategoryCard";
 import { ProductCard } from "@/components/product/ProductCard";
 import { Button } from "@/components/ui/Button";
+import { ScrollReveal, StaggerGroup, StaggerItem } from "@/components/motion/ScrollReveal";
 import { categories } from "@/data/categories";
 import { getFeaturedProducts } from "@/data/products";
 import { siteConfig } from "@/lib/site-config";
@@ -32,36 +33,44 @@ export default function HomePage() {
 
       <section className="py-16 md:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            eyebrow="Browse"
-            title="Shop by Category"
-            description="From celebration cakes to bento cakes and cheesecakes, find exactly what you're looking for."
-          />
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4 md:gap-5">
+          <ScrollReveal>
+            <SectionHeading
+              eyebrow="Browse"
+              title="Shop by Category"
+              description="From celebration cakes to bento cakes and cheesecakes, find exactly what you're looking for."
+            />
+          </ScrollReveal>
+          <StaggerGroup className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4 md:gap-5">
             {categories.map((category) => (
-              <CategoryCard key={category.slug} category={category} />
+              <StaggerItem key={category.slug}>
+                <CategoryCard category={category} />
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGroup>
         </div>
       </section>
 
       <section className="py-16 md:py-24 bg-beige/40">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            eyebrow="Popular Picks"
-            title="Featured Products"
-            description="A selection of favourites, ready to add to your cart. Sample pricing shown below is easily editable."
-          />
-          <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6">
+          <ScrollReveal>
+            <SectionHeading
+              eyebrow="Popular Picks"
+              title="Featured Products"
+              description="A selection of favourites, ready to add to your cart. Sample pricing shown below is easily editable."
+            />
+          </ScrollReveal>
+          <StaggerGroup className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6">
             {featuredProducts.map((product) => (
-              <ProductCard key={product.id} product={product} />
+              <StaggerItem key={product.id}>
+                <ProductCard product={product} />
+              </StaggerItem>
             ))}
-          </div>
-          <div className="mt-10 text-center">
+          </StaggerGroup>
+          <ScrollReveal delay={0.1} className="mt-10 text-center">
             <Button href="/products" variant="outline" size="lg">
               View All Products
             </Button>
-          </div>
+          </ScrollReveal>
         </div>
       </section>
 

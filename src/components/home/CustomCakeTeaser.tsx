@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 import { CheckCircle2 } from "lucide-react";
+import { ScrollReveal } from "@/components/motion/ScrollReveal";
 
 const highlights = [
   "Choose your occasion",
@@ -14,17 +15,19 @@ export function CustomCakeTeaser() {
     <section className="py-16 md:py-24 bg-beige/40">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid md:grid-cols-2 gap-10 md:gap-16 items-center">
-          <div className="relative rounded-3xl overflow-hidden aspect-[4/3] shadow-lg order-2 md:order-1">
-            <Image
-              src="/images/products/purple-ombre-butterfly-cake.jpg"
-              alt="Custom decorated ombre cake with butterfly detailing, by Joylicious"
-              fill
-              sizes="(max-width: 768px) 100vw, 50vw"
-              className="object-cover"
-            />
-          </div>
+          <ScrollReveal direction="scale" className="order-2 md:order-1">
+            <div className="relative rounded-3xl overflow-hidden aspect-[4/3] shadow-lg">
+              <Image
+                src="/images/products/purple-ombre-butterfly-cake.jpg"
+                alt="Custom decorated ombre cake with butterfly detailing, by Joylicious"
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="object-cover"
+              />
+            </div>
+          </ScrollReveal>
 
-          <div className="order-1 md:order-2">
+          <ScrollReveal direction="right" className="order-1 md:order-2">
             <span className="inline-block text-xs md:text-sm font-semibold tracking-[0.2em] uppercase text-pink-700 mb-3">
               Made For You
             </span>
@@ -50,7 +53,7 @@ export function CustomCakeTeaser() {
                 Start Your Custom Order
               </Button>
             </div>
-          </div>
+          </ScrollReveal>
         </div>
       </div>
     </section>

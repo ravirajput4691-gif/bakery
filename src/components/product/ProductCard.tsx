@@ -1,19 +1,35 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ShoppingBag } from "lucide-react";
+import { ShoppingBag, Check } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 import { Product } from "@/types";
 import { formatPrice, buildCartLineId } from "@/lib/utils";
 import { useCart } from "@/lib/cart-context";
 import { Button } from "@/components/ui/Button";
 
+interface Ripple {
+  id: number;
+  x: number;
+  y: number;
+}
+
 export function ProductCard({ product }: { product: Product }) {
   const { addItem } = useCart();
+  const [ripples, setRipples] = useState<Ripple[]>([]);
+  const [justAdded, setJustAdded] = useState(false);
 
-  function handleAddToCart(e: React.MouseEvent) {
+  function handleAddToCart(e: React.MouseEvent<HTMLButtonElement>) {
     e.preventDefault();
     e.stopPropagation();
+
+    const rect = e.currentTarget.getBoundingClientRect();
+    const id = Date.now();
+    setRipples((prev) => [...prev, { id, x: e.clientX - rect.left, y: e.clientY - rect.top }]);
+    setTimeout(() => setRipples((prev) => prev.filter((r) => r.id !== id)), 600);
+
     addItem({
       productId: product.id,
       slug: product.slug,
@@ -23,10 +39,17 @@ export function ProductCard({ product }: { product: Product }) {
       quantity: 1,
       lineId: buildCartLineId(product.id),
     });
+
+    setJustAdded(true);
+    setTimeout(() => setJustAdded(false), 1400);
   }
 
   return (
-    <article className="group relative flex flex-col rounded-3xl bg-warm-white border border-beige-dark/70 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden">
+    <motion.article
+      whileHover={{ y: -6 }}
+      transition={{ type: "spring", stiffness: 300, damping: 24 }}
+      className="glass-surface glow-border-hover group relative flex flex-col rounded-3xl shadow-sm hover:shadow-2xl overflow-hidden"
+    >
       <Link href={`/products/${product.slug}`} className="block">
         <div className="relative aspect-square overflow-hidden bg-beige">
           <Image
@@ -34,9 +57,10 @@ export function ProductCard({ product }: { product: Product }) {
             alt={product.images[0]?.alt ?? product.name}
             fill
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-            className="object-cover group-hover:scale-105 transition-transform duration-500"
+            className="object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
           />
-          <span className="absolute top-3 left-3 rounded-full bg-warm-white/90 backdrop-blur px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-choc-700 capitalize">
+          <div className="absolute inset-0 bg-gradient-to-t from-choc-900/25 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+          <span className="absolute top-3 left-3 rounded-full glass-surface px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-choc-700 capitalize">
             {product.category.replace("-", " ")}
           </span>
         </div>
@@ -65,12 +89,30 @@ export function ProductCard({ product }: { product: Product }) {
               size="icon"
               aria-label={`Add ${product.name} to cart`}
               title="Add to cart"
+              className="relative overflow-hidden"
             >
-              <ShoppingBag className="w-4 h-4" aria-hidden="true" />
+              <AnimatePresence>
+                {ripples.map((r) => (
+                  <motion.span
+                    key={r.id}
+                    initial={{ scale: 0, opacity: 0.5 }}
+                    animate={{ scale: 4, opacity: 0 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.6, ease: "easeOut" }}
+                    style={{ left: r.x, top: r.y }}
+                    className="absolute w-4 h-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-warm-white/70 pointer-events-none"
+                  />
+                ))}
+              </AnimatePresence>
+              {justAdded ? (
+                <Check className="w-4 h-4" aria-hidden="true" />
+              ) : (
+                <ShoppingBag className="w-4 h-4" aria-hidden="true" />
+              )}
             </Button>
           </div>
         </div>
       </div>
-    </article>
+    </motion.article>
   );
 }
